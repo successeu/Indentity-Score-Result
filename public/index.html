@@ -258,12 +258,12 @@
         </div>
 
         <div class="score-display">
-            <div class="score-number" id="score">62</div>
+            <div class="score-number" id="scoreDisplay">--</div>
             <div class="score-label">Out of 100</div>
 
             <div class="spectrum-container">
                 <div class="spectrum-bar">
-                    <div class="spectrum-fill" id="spectrumFill" style="width: 62%;"></div>
+                    <div class="spectrum-fill" id="spectrumFill" style="width: 0%;"></div>
                 </div>
                 <div class="spectrum-labels">
                     <span>Practitioner</span>
@@ -275,36 +275,30 @@
         <div class="content">
             <div class="positioning">
                 <h2>Your Position</h2>
-                <p>You're in the <strong>transition zone</strong>—moving from practitioner mindset toward owner mindset. Like Marcus in his case study, you've started thinking differently about your work and income.</p>
-                <div class="positioning-tag">
-                    ✓ You're making the shift. You see the gap. Now it's about accelerating the transition.
+                <p id="positioningText">Loading your results...</p>
+                <div class="positioning-tag" id="positioningTag">
+                    Loading...
                 </div>
             </div>
 
             <div class="what-it-means">
                 <h3>What This Means For Your Wealth</h3>
-                <ul>
-                    <li>You're no longer purely trading time for money, but you're not fully systematized yet</li>
-                    <li>Income is growing, but leverage and repeatability are still inconsistent</li>
-                    <li>You understand the problem, but the implementation is incomplete</li>
-                    <li>One key shift could move you from 62 → 80+ quickly</li>
+                <ul id="wealthMeaningsList">
+                    <li>Loading your insights...</li>
                 </ul>
             </div>
 
             <div class="what-it-means">
                 <h3>The Gap Between You & Owners at 80+</h3>
-                <ul>
-                    <li>They've built systems that work without daily presence</li>
-                    <li>Income multiplies while they focus on strategic decisions</li>
-                    <li>They own the business; the business doesn't own them</li>
-                    <li>Wealth compounds because capital efficiency is embedded in their decisions</li>
+                <ul id="gapList">
+                    <li>Loading your opportunity areas...</li>
                 </ul>
             </div>
         </div>
 
         <div class="cta-section">
-            <h3>Close the gap from 62 → 80+ in the Millionaire Mind Intensive</h3>
-            <a href="YOUR_APPLICATION_LINK_HERE" class="cta-button">Reserve Your 90-Minute Session</a>
+            <h3>Close the gap in the Millionaire Mind Intensive</h3>
+            <a href="https://calendly.com/yourlink" class="cta-button" target="_blank">Reserve Your 90-Minute Session</a>
             <div class="cta-subtext">Limited to 10 participants per cohort • Next session starting soon</div>
         </div>
 
@@ -314,36 +308,117 @@
     </div>
 
     <script>
-        // Get score from URL parameter or localStorage
+        // ============================================
+        // GET SCORE FROM URL PARAMETER
+        // ============================================
         const urlParams = new URLSearchParams(window.location.search);
-        const scoreParam = urlParams.get('score') || localStorage.getItem('wealthScore') || 62;
+        const scoreFromURL = urlParams.get('score'); // Reads ?score=XX from the URL
 
-        const score = parseInt(scoreParam);
-        const maxScore = 100;
-        const percentage = (score / maxScore) * 100;
+        // Convert to number, validate it's between 0-100
+        let score = parseInt(scoreFromURL);
 
-        // Update display
-        document.getElementById('score').textContent = score;
-        document.getElementById('spectrumFill').style.width = percentage + '%';
-
-        // Determine positioning text based on score
-        let positioningText = '';
-        let positioning_context = '';
-
-        if (score < 40) {
-            positioningText = 'You\'re in <strong>practitioner mode</strong>—still primarily trading your time and skills for income, like Marcus before his shift.';
-            positioning_context = '✓ You\'re early. The insights in this assessment are your foundation for the shift ahead.';
-        } else if (score < 70) {
-            positioningText = 'You\'re in the <strong>transition zone</strong>—moving from practitioner mindset toward owner mindset. Like Marcus in his case study, you\'ve started thinking differently about your work and income.';
-            positioning_context = '✓ You\'re making the shift. You see the gap. Now it\'s about accelerating the transition.';
-        } else {
-            positioningText = 'You\'re operating as an <strong>owner</strong>—thinking systemically about business, leverage, and capital efficiency. The gap that remains is about optimization and acceleration.';
-            positioning_context = '✓ You\'re thinking like an owner. The Intensive refines your decision-making OS for even faster wealth multiplication.';
+        // If no valid score in URL, show error state
+        if (isNaN(score) || score < 0 || score > 100) {
+            score = null;
         }
 
-        // Update dynamic content
-        document.querySelector('.positioning p').innerHTML = positioningText;
-        document.querySelector('.positioning-tag').innerHTML = positioning_context;
+        // ============================================
+        // UPDATE PAGE WITH DYNAMIC SCORE
+        // ============================================
+
+        if (score !== null) {
+            // Display the score
+            document.getElementById('scoreDisplay').textContent = score;
+
+            // Update spectrum bar width to match score percentage
+            const percentage = (score / 100) * 100;
+            document.getElementById('spectrumFill').style.width = percentage + '%';
+
+            // ============================================
+            // DETERMINE POSITIONING BASED ON SCORE
+            // ============================================
+            let positioningText = '';
+            let positioningTag = '';
+            let wealthMeanings = [];
+            let gaps = [];
+
+            if (score < 40) {
+                // PRACTITIONER MODE
+                positioningText = 'You\'re in <strong>practitioner mode</strong>—still primarily trading your time and skills for income, just like Marcus before his shift.';
+                positioningTag = '✓ You\'re early. The insights in this assessment are your foundation for the shift ahead.';
+                wealthMeanings = [
+                    'You\'re still predominantly exchanging hours for dollars',
+                    'Income growth is limited by the time you can work',
+                    'Business depends entirely on your direct involvement',
+                    'There\'s significant untapped potential waiting for the identity shift'
+                ];
+                gaps = [
+                    'They\'ve systematized what you\'re still doing manually',
+                    'They make money while sleeping; you earn only when working',
+                    'They own a business; you are the business',
+                    'Your biggest opportunity is right in front of you'
+                ];
+
+            } else if (score < 70) {
+                // TRANSITION ZONE
+                positioningText = 'You\'re in the <strong>transition zone</strong>—moving from practitioner mindset toward owner mindset. Like Marcus in his case study, you\'ve started thinking differently about your work and income.';
+                positioningTag = '✓ You\'re making the shift. You see the gap. Now it\'s about accelerating the transition.';
+                wealthMeanings = [
+                    'You\'re no longer purely trading time for money, but you\'re not fully systematized yet',
+                    'Income is growing, but leverage and repeatability are still inconsistent',
+                    'You understand the problem, but the implementation is incomplete',
+                    'One key shift could move you from ' + score + ' → 80+ quickly'
+                ];
+                gaps = [
+                    'They\'ve built systems that work without daily presence',
+                    'Income multiplies while they focus on strategic decisions',
+                    'They own the business; the business doesn\'t own them',
+                    'Wealth compounds because capital efficiency is embedded in their decisions'
+                ];
+
+            } else {
+                // OWNER MODE
+                positioningText = 'You\'re operating as an <strong>owner</strong>—thinking systemically about business, leverage, and capital efficiency. The gap that remains is about optimization and acceleration.';
+                positioningTag = '✓ You\'re thinking like an owner. The Intensive refines your decision-making OS for even faster wealth multiplication.';
+                wealthMeanings = [
+                    'You\'ve transcended the time-for-money model',
+                    'Your systems are generating income with less direct effort',
+                    'You\'re thinking about leverage, delegation, and multiplication',
+                    'The next phase is optimizing your decision-making for exponential growth'
+                ];
+                gaps = [
+                    'Elite owners use capital more efficiently than you currently are',
+                    'They\'ve optimized the decision-making framework you\'re still building',
+                    'They recognize opportunity costs faster and act decisively',
+                    'Your wealth compounds 3-5x faster with the right OS'
+                ];
+            }
+
+            // Update positioning section
+            document.getElementById('positioningText').innerHTML = positioningText;
+            document.getElementById('positioningTag').innerHTML = positioningTag;
+
+            // Update wealth meanings list
+            let wealthHTML = '';
+            wealthMeanings.forEach(item => {
+                wealthHTML += '<li>' + item + '</li>';
+            });
+            document.getElementById('wealthMeaningsList').innerHTML = wealthHTML;
+
+            // Update gap list
+            let gapHTML = '';
+            gaps.forEach(item => {
+                gapHTML += '<li>' + item + '</li>';
+            });
+            document.getElementById('gapList').innerHTML = gapHTML;
+
+        } else {
+            // NO SCORE PROVIDED
+            document.getElementById('scoreDisplay').textContent = '?';
+            document.getElementById('scoreDisplay').style.color = '#999';
+            document.getElementById('positioningText').innerHTML = '<strong>Hmm, we couldn\'t find your score.</strong> Make sure you clicked the link from your email. If you\'re having trouble, <a href="mailto:support@yoursite.com">contact support</a>.';
+            document.getElementById('positioningTag').innerHTML = '⚠️ Score not found in URL parameter';
+        }
     </script>
 </body>
 </html>
